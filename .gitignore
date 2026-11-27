@@ -1,0 +1,6 @@
+out/
+bin/
+build/
+*.class
+*.jar
+.DS_Store
