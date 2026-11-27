@@ -19,13 +19,15 @@ public class MainFrame extends JFrame {
     private final JLabel total = new JLabel();
 
     public MainFrame() {
-        super("EventTicket - Starter Project");
+        super("Pembelian Ticket Event");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(650, 380);
+        setSize(600, 400);
         setLocationRelativeTo(null);
         JPanel root = new JPanel(new BorderLayout(12, 12));
         root.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        root.add(new JLabel("EVENTTICKET | Pemesanan Tiket"), BorderLayout.NORTH);
+        JLabel judul = new JLabel("TICKET EVENT");
+        judul.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 28));
+        root.add(judul, BorderLayout.NORTH);
         JPanel form = new JPanel(new GridLayout(7, 2, 8, 8));
         form.add(new JLabel("Event")); form.add(event);
         form.add(new JLabel("Kategori")); form.add(kategori);
@@ -35,7 +37,8 @@ public class MainFrame extends JFrame {
         form.add(new JLabel("Sisa kuota")); form.add(kuota);
         form.add(new JLabel("Total harga")); form.add(total);
         root.add(form, BorderLayout.CENTER);
-        JButton lanjut = new JButton("Lanjut ke Checkout");
+        JButton lanjut = new JButton("Pesan Sekarang");
+        lanjut.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 16));
         root.add(lanjut, BorderLayout.SOUTH);
         setContentPane(root);
         event.addActionListener(e -> refresh());
