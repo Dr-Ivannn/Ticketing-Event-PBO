@@ -8,19 +8,46 @@ public class Event {
     private int kuotaReguler;
 
     public Event(String nama, String tanggal, String lokasi, int kuotaVip, int kuotaReguler) {
-        if (kuotaVip < 0 || kuotaReguler < 0) throw new IllegalArgumentException("Kuota tidak valid");
+        if (kuotaVip < 0 || kuotaReguler < 0) {
+            throw new IllegalArgumentException("Kuota tidak valid");
+        }
         this.nama = nama;
         this.tanggal = tanggal;
         this.lokasi = lokasi;
         this.kuotaVip = kuotaVip;
         this.kuotaReguler = kuotaReguler;
     }
+
     public String getNama() { return nama; }
     public String getTanggal() { return tanggal; }
     public String getLokasi() { return lokasi; }
-    public int getKuotaVip() { return kuotaVip; }
-    public int getKuotaReguler() { return kuotaReguler; }
-    // TODO: buat method untuk memeriksa dan mengurangi kuota setelah pembayaran sukses.
+
+    public int getSisaKuota(String kategori) {
+        if ("VIP".equalsIgnoreCase(kategori)) {
+            return kuotaVip;
+        } else if ("Reguler".equalsIgnoreCase(kategori)) {
+            return kuotaReguler;
+        }
+        return 0;
+    }
+
+    public boolean cekKuota(String kategori, int jumlah) {
+        return jumlah > 0 && getSisaKuota(kategori) >= jumlah;
+    }
+
+    public void kurangiKuota(String kategori, int jumlah) {
+        if (!cekKuota(kategori, jumlah)) {
+            throw new IllegalStateException("Kuota kategori " + kategori + " tidak mencukupi.");
+        }
+        if ("VIP".equalsIgnoreCase(kategori)) {
+            kuotaVip -= jumlah;
+        } else if ("Reguler".equalsIgnoreCase(kategori)) {
+            kuotaReguler -= jumlah;
+        }
+    }
+
     @Override
-    public String toString() { return nama + " | " + tanggal + " | " + lokasi; }
+    public String toString() {
+        return nama + " | " + tanggal + " | " + lokasi;
+    }
 }
